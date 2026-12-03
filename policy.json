@@ -1,0 +1,82 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "factory-island",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/card.test.mjs": {
+      "tests": 7,
+      "sha256": "81f416170ca340ce4fd37a4a8cf6c1579a6bb81e0b788023f8dd10d1c5d5fd66"
+    },
+    "tests/public/map.test.mjs": {
+      "tests": 8,
+      "sha256": "48d52f7baa63b04deda423cfe4345d306c6e36042e46025717a180ce97603545"
+    }
+  },
+  "tasks": {
+    "FI-1": {
+      "kind": "build",
+      "paths": [
+        "site/data/places.js",
+        "site/data/regions.js",
+        "tests/unit/map.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/map.test.mjs"
+      ]
+    },
+    "FI-2": {
+      "kind": "build",
+      "paths": [
+        "site/data/cards.js",
+        "site/art/factory.svg",
+        "tests/unit/card.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/card.test.mjs"
+      ]
+    },
+    "FI-A1": {
+      "kind": "attack",
+      "target": "FI-1"
+    },
+    "FI-A2": {
+      "kind": "attack",
+      "target": "FI-2"
+    },
+    "FI-V1": {
+      "kind": "verify"
+    }
+  }
+}
