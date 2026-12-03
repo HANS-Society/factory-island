@@ -1,0 +1,17 @@
+{
+  "key": "FI-1",
+  "kind": "build",
+  "title": "Put Factory on the map",
+  "ubai": 16250,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "site/data/places.js",
+    "site/data/regions.js",
+    "tests/unit/map.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/map.test.mjs"
+  ]
+}

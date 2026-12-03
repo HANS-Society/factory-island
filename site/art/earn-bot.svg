@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="bot" viewBox="0 -16 360 426" role="img" aria-label="The UBAI bot — a friendly baby robot with the HANS mark on its chest">
+          <defs>
+            <radialGradient id="pearl" cx="32%" cy="24%" r="95%">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#E9EDFA"/>
+              <stop offset=".78" stop-color="#C3CCE6"/><stop offset="1" stop-color="#98A3C6"/>
+            </radialGradient>
+            <radialGradient id="pearlB" cx="34%" cy="20%" r="100%">
+              <stop offset="0" stop-color="#F6F8FE"/><stop offset=".5" stop-color="#DBE1F3"/>
+              <stop offset="1" stop-color="#9AA5C8"/>
+            </radialGradient>
+            <linearGradient id="visorG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#151B36"/><stop offset=".6" stop-color="#080C1C"/><stop offset="1" stop-color="#04060D"/>
+            </linearGradient>
+            <radialGradient id="uglowG" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#5A6EC8" stop-opacity=".55"/>
+              <stop offset=".6" stop-color="#5A6EC8" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#5A6EC8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="underlight" cx="50%" cy="108%" r="80%">
+              <stop offset="0" stop-color="#5A6EC8" stop-opacity=".5"/>
+              <stop offset=".55" stop-color="#5A6EC8" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#5A6EC8" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="blur3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="blur6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="blur10" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+
+          <!-- hover glow on the ground -->
+          <ellipse class="underglow" cx="180" cy="384" rx="92" ry="18" fill="url(#uglowG)"/>
+          <ellipse cx="180" cy="384" rx="46" ry="8" fill="#04060D" opacity=".55" filter="url(#blur6)"/>
+
+          <g class="bot-body">
+            <!-- antenna -->
+            <rect x="176" y="16" width="8" height="34" rx="4" fill="#C7D0E8"/>
+            <rect x="176" y="16" width="4" height="34" rx="2" fill="#FFFFFF" opacity=".65"/>
+            <g class="antenna-gem">
+              <path d="M180 -6 l19 19 -19 19 -19 -19 Z" fill="#8FA6FF" filter="url(#blur6)" opacity=".9"/>
+              <path d="M180 0 l13 13 -13 13 -13 -13 Z" fill="#EAF0FF"/>
+            </g>
+
+            <!-- ear pods -->
+            <rect x="26" y="116" width="36" height="80" rx="18" fill="url(#pearlB)"/>
+            <rect x="26" y="116" width="36" height="80" rx="18" fill="url(#underlight)"/>
+            <ellipse cx="38" cy="130" rx="8" ry="14" fill="#FFFFFF" opacity=".7" filter="url(#blur3)"/>
+            <rect x="298" y="116" width="36" height="80" rx="18" fill="url(#pearlB)"/>
+            <rect x="298" y="116" width="36" height="80" rx="18" fill="url(#underlight)"/>
+            <ellipse cx="310" cy="130" rx="7" ry="13" fill="#FFFFFF" opacity=".55" filter="url(#blur3)"/>
+
+            <!-- floating arms -->
+            <g class="arm-l">
+              <rect x="34" y="252" width="36" height="66" rx="18" fill="url(#pearlB)"/>
+              <rect x="34" y="252" width="36" height="66" rx="18" fill="url(#underlight)"/>
+              <ellipse cx="47" cy="266" rx="7" ry="12" fill="#FFFFFF" opacity=".65" filter="url(#blur3)"/>
+            </g>
+            <g class="arm-r">
+              <rect x="290" y="252" width="36" height="66" rx="18" fill="url(#pearlB)"/>
+              <rect x="290" y="252" width="36" height="66" rx="18" fill="url(#underlight)"/>
+              <ellipse cx="303" cy="266" rx="7" ry="12" fill="#FFFFFF" opacity=".5" filter="url(#blur3)"/>
+            </g>
+
+            <!-- head -->
+            <ellipse cx="180" cy="150" rx="122" ry="108" fill="url(#pearl)"/>
+            <ellipse cx="180" cy="150" rx="122" ry="108" fill="url(#underlight)"/>
+            <ellipse cx="126" cy="76" rx="46" ry="20" fill="#FFFFFF" opacity=".8" filter="url(#blur6)" transform="rotate(-16 126 76)"/>
+            <ellipse cx="244" cy="64" rx="13" ry="7" fill="#FFFFFF" opacity=".5" filter="url(#blur3)"/>
+
+            <!-- glass visor -->
+            <rect x="88" y="96" width="184" height="118" rx="59" fill="url(#visorG)"/>
+            <rect x="89.5" y="97.5" width="181" height="115" rx="57.5" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="3"/>
+            <path d="M112 116 q64 -20 138 -8 l-13 24 q-66 -11 -114 3 Z" fill="#FFFFFF" opacity=".07"/>
+
+            <!-- eyes + smile (glowing) -->
+            <g class="b-eyes">
+              <path d="M138 128 l19 19 -19 19 -19 -19 Z" fill="#8FA6FF" filter="url(#blur6)" opacity=".95"/>
+              <path d="M222 128 l19 19 -19 19 -19 -19 Z" fill="#8FA6FF" filter="url(#blur6)" opacity=".95"/>
+              <path d="M138 132 l15 15 -15 15 -15 -15 Z" fill="#EAF0FF"/>
+              <path d="M222 132 l15 15 -15 15 -15 -15 Z" fill="#EAF0FF"/>
+            </g>
+            <path d="M154 184 Q180 202 206 184" fill="none" stroke="#8FA6FF" stroke-width="9" stroke-linecap="round" filter="url(#blur3)" opacity=".9"/>
+            <path d="M154 184 Q180 202 206 184" fill="none" stroke="#EAF0FF" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="116" cy="176" r="9" fill="#5A6EC8" opacity=".55" filter="url(#blur6)"/>
+            <circle cx="244" cy="176" r="9" fill="#5A6EC8" opacity=".55" filter="url(#blur6)"/>
+
+            <!-- body -->
+            <rect x="124" y="258" width="112" height="100" rx="48" fill="url(#pearlB)"/>
+            <rect x="124" y="258" width="112" height="100" rx="48" fill="url(#underlight)"/>
+            <ellipse cx="152" cy="272" rx="18" ry="9" fill="#FFFFFF" opacity=".65" filter="url(#blur3)"/>
+
+            <!-- HANS mark on chest -->
+            <rect x="155" y="281" width="50" height="50" rx="13" fill="#8FA6FF" opacity=".55" filter="url(#blur10)"/>
+            <g transform="translate(157 283) scale(0.1917)">
+              <rect width="240" height="240" rx="60" fill="url(#markg)"/>
+              <rect x="4" y="4" width="232" height="232" rx="56" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
+              <g transform="translate(120 120) scale(.72) translate(-120 -120)" fill="#F2F5FC">
+                <rect x="48" y="46" width="34" height="148" rx="8"/>
+                <rect x="158" y="46" width="34" height="148" rx="8"/>
+                <path fill-rule="evenodd" d="M120 72 L168 120 L120 168 L72 120 Z M120 104 L136 120 L120 136 L104 120 Z"/>
+              </g>
+            </g>
+          </g>
+        </svg>

@@ -1,0 +1,17 @@
+{
+  "key": "FI-2",
+  "kind": "build",
+  "title": "The island's card and its moving artwork",
+  "ubai": 16250,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "site/data/cards.js",
+    "site/art/factory.svg",
+    "tests/unit/card.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/card.test.mjs"
+  ]
+}

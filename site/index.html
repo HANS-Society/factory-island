@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<title>Explore · HANS Society</title>
+<link rel="stylesheet" href="map.css">
+</head>
+<body data-page="explore">
+<main class="ex-map" id="map" aria-label="Explore the HANS Society islands">
+<h1 class="sr-only">Explore HANS Society</h1>
+<div class="ex-world" id="world"><picture>
+<source type="image/avif" srcset="https://app.joinhans.io/assets/media/hans-islands-explore-1920.avif 1920w, https://app.joinhans.io/assets/media/hans-islands-explore-2880.avif 2880w, https://app.joinhans.io/assets/media/hans-islands-explore-3840.avif 3840w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh">
+<source type="image/webp" srcset="https://app.joinhans.io/assets/media/hans-islands-explore-1920.webp 1920w, https://app.joinhans.io/assets/media/hans-islands-explore-2880.webp 2880w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh">
+<img class="ex-landscape" src="https://app.joinhans.io/assets/media/hans-islands-explore-1920.jpg" width="1920" height="1080" alt="Connected island city of HANS Society" draggable="false">
+</picture></div>
+<div class="ex-shade" aria-hidden="true"></div>
+</main>
+<a class="ex-island-card hv-glass" id="islandCard" hidden></a>
+<footer class="ex-dock-wrap">
+<div class="ex-map-caption"><span class="ex-live-dot"></span>Your society. Explore it.</div>
+<nav class="ex-dock hv-glass hv-pills" aria-label="Choose an island"></nav>
+<p class="ex-hint">Hover to discover · Drag to explore</p>
+</footer>
+<script type="module" src="map.js"></script>
+</body>
+</html>

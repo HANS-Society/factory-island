@@ -1,0 +1,165 @@
+/* The Explore map's look: the map part of the HANS app's assets/explore/explore.css, with the few tokens and glass
+   rules it takes from the brand kit (assets/brand/v2/hans.css). Values are the app's own. No task changes this file. */
+
+/* ---------- tokens and base (from the brand kit) ---------- */
+:root{color-scheme:dark;--paper:#f2f5fc;
+  --hv-paper:#EEF4FF;--hv-ice:#CFE3FF;--hv-ice2:#EAF3FF;--hv-sky:#94C3FF;--hv-muted:#B3C4E2;--hv-live:#8FC0FF;--hv-navy2:#0C1A3D;
+  --hv-glass:rgba(10,22,52,.42);--hv-glass-hi:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));
+  --hv-display:'Unbounded',sans-serif;--hv-body:'Space Grotesk',system-ui,sans-serif;
+  --hv-ease:cubic-bezier(.2,.8,.2,1);--hv-spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+body{margin:0;background:#091723;color:var(--paper);font-family:var(--hv-body);font-size:15px}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--hv-sky);outline-offset:4px}
+img{-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* liquid glass, the pill group and its sliding lens (the brand kit's, without the refraction) */
+:where(.hv-glass){position:relative;isolation:isolate}
+.hv-glass{border-radius:var(--r,999px);background:var(--hv-glass-hi),var(--hv-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(235,244,255,.24),inset 0 -1px 0 rgba(235,244,255,.05),inset 0 0 24px rgba(120,170,255,.07),0 18px 40px -22px rgba(0,0,0,.8)}
+.hv-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--spec,210deg),rgba(255,255,255,.6),rgba(150,195,255,.14) 22%,rgba(200,225,255,.38) 42%,rgba(255,255,255,.06) 60%,rgba(150,195,255,.45) 84%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.hv-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.12),rgba(255,255,255,0) 62%)}
+.hv-glass>*{position:relative;z-index:3}
+.hv-pills{--r:999px;display:flex;gap:2px;padding:5px}
+.hv-lens{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 140% at 50% 0%,rgba(220,236,255,.34),rgba(98,160,255,.14) 55%,rgba(98,160,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(140,190,255,.25),0 6px 22px -6px rgba(98,160,255,.6);
+  transition:left .55s var(--hv-spring),width .55s var(--hv-spring)}
+.hv-pills>a{position:relative;z-index:3;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--hv-muted);white-space:nowrap;transition:color .25s ease,transform .45s var(--hv-spring)}
+.hv-pills>*:hover{color:#fff;transform:translateY(-1px)}
+.hv-pills>[aria-current=true]{color:#fff}
+.hv-pills>a:focus-visible{outline:2px solid var(--hv-sky);outline-offset:3px}
+@media (pointer:coarse){.hv-pills>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+
+/* ---------- the map: the islands picture, its outlines and markers ---------- */
+.ex-map{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#060a16}
+.ex-map.dragging{cursor:grabbing}
+.ex-world{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0}
+.ex-landscape{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;animation:ex-settle 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ex-settle{from{opacity:0;transform:scale(1.04)}}
+.ex-shade{pointer-events:none;position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 46%,rgba(4,7,18,0) 40%,rgba(4,7,18,.26) 68%,rgba(4,7,18,.68) 100%),linear-gradient(180deg,rgba(4,7,18,.72) 0%,rgba(4,7,18,.36) 10%,rgba(4,7,18,0) 24%,rgba(4,7,18,0) 66%,rgba(4,7,18,.84) 100%)}
+.ex-regions{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ex-regions a{pointer-events:auto}
+.ex-regions path{fill:transparent;stroke:transparent;stroke-width:1.5;pointer-events:all;cursor:pointer;transition:fill .4s,stroke .4s;vector-effect:non-scaling-stroke}
+.ex-regions path[data-region]{transition:fill .45s ease,stroke .45s ease}
+.ex-regions path[data-region].active{fill:rgba(170,198,255,.1);stroke:rgba(214,228,255,.6);filter:drop-shadow(0 0 10px rgba(150,180,255,.55))}
+.ex-regions path.ex-trace{fill:none;stroke:#f1f5ff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:14 86;opacity:0;pointer-events:none;vector-effect:non-scaling-stroke;transition:opacity .35s ease}
+.ex-regions path.ex-trace.active{opacity:.95;animation:ex-trace 3.4s linear infinite}
+@keyframes ex-trace{to{stroke-dashoffset:-100}}
+
+.ex-marker{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:12px;cursor:pointer;color:inherit;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;animation:ex-pin-in .75s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.55s}
+.ex-marker[data-island="swap"]{animation-delay:.67s}
+.ex-marker[data-island="vote"]{animation-delay:.73s}
+.ex-marker[data-island="stake"]{animation-delay:.79s}
+.ex-marker[data-island="earn"]{animation-delay:.91s}
+@keyframes ex-pin-in{from{opacity:0;transform:translate(-50%,-26%) scale(.82)}}
+.ex-marker-orb{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:23px;transition:transform .3s,box-shadow .3s;
+  border:1px solid transparent;background:linear-gradient(160deg,rgba(56,74,138,.94),rgba(13,19,42,.95)) padding-box,linear-gradient(150deg,rgba(230,237,255,.85),rgba(140,160,255,.22) 46%,rgba(196,210,255,.55)) border-box;
+  box-shadow:0 0 0 5px rgba(180,200,255,.08),0 0 30px rgba(150,172,255,.45),0 10px 24px rgba(2,6,16,.7)}
+.ex-marker-orb:before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(214,226,255,.55);animation:beacon 5s ease-out infinite;pointer-events:none}
+.ex-marker-orb img{width:27px;height:27px;border-radius:50%}
+.ex-marker-orb img[src*="ubai"],.ex-marker-orb img[src*="shans"]{border-radius:0}
+.ex-marker-orb>svg{width:22px;height:22px;fill:none;stroke:#EAF3FF;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ex-marker-hub .ex-marker-orb{width:48px;height:48px;border-radius:15px}
+.ex-marker-hub .ex-marker-orb img{width:38px;height:38px;border-radius:10px}
+.ex-marker-hub .ex-marker-orb:before{border-radius:20px}
+.ex-marker-label{font-size:11px;font-weight:500;letter-spacing:.04em;background:rgba(9,13,30,.84);border:1px solid rgba(200,214,255,.3);border-radius:30px;padding:6px 11px;box-shadow:0 4px 15px #04102455;backdrop-filter:blur(12px);white-space:nowrap;
+  transition:background .3s ease,border-color .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.ex-marker-label>span{margin-left:7px;color:#c9d5ff;display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.ex-marker:hover .ex-marker-label,.ex-marker[aria-expanded=true] .ex-marker-label{background:rgba(24,32,70,.94);border-color:rgba(222,232,255,.62);transform:translateY(-2px)}
+.ex-marker:hover .ex-marker-label>span,.ex-marker[aria-expanded=true] .ex-marker-label>span{transform:translate(2px,-2px)}
+.ex-marker:hover .ex-marker-orb,.ex-marker[aria-expanded=true] .ex-marker-orb{transform:translateY(-5px);box-shadow:0 0 0 8px rgba(180,200,255,.1),0 0 48px rgba(160,182,255,.75),0 10px 24px rgba(2,6,16,.7)}
+@keyframes beacon{0%{transform:scale(.75);opacity:0}25%{opacity:.4}80%,100%{transform:scale(1.7);opacity:0}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* ---------- the island chooser at the bottom: the dock ---------- */
+.ex-dock-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10;text-align:center;width:max-content;max-width:calc(100% - 24px);animation:ex-dock-in .8s .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ex-dock-in{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+.ex-map-caption{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:14px;font:600 12px/1.2 var(--hv-display);letter-spacing:-.01em;color:var(--hv-ice2);text-shadow:0 2px 14px rgba(2,5,13,.9)}
+.ex-live-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--hv-live);box-shadow:0 0 0 4px rgba(140,190,255,.14),0 0 12px var(--hv-live);animation:ex-live 2s ease-in-out infinite}
+@keyframes ex-live{50%{box-shadow:0 0 0 7px rgba(140,190,255,.04),0 0 16px var(--hv-live)}}
+.ex-dock a{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;-webkit-user-select:none;user-select:none}
+.ex-dock a img{width:22px;height:22px;border-radius:50%;transition:transform .5s var(--hv-spring)}
+.ex-dock a img[src*="ubai"],.ex-dock a img[src*="shans"]{border-radius:0}
+.ex-dock a>span{font-size:21px;line-height:22px;display:inline-block;transition:transform .5s var(--hv-spring)}
+.ex-dock a>svg{width:22px;height:22px;fill:none;stroke:#EAF3FF;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--hv-spring)}
+.ex-dock a:hover img,.ex-dock a:hover>span,.ex-dock a:hover>svg{transform:translateY(-2px) rotate(-8deg)}
+.ex-hint{margin:12px 0 0;font:500 12px/1.2 var(--hv-body);letter-spacing:.04em;color:var(--hv-muted);text-shadow:0 2px 12px rgba(2,5,13,.9)}
+
+/* ---------- the island card: a glass tile, its tail on the marker ---------- */
+@property --ex-shine{syntax:'<number>';inherits:false;initial-value:0}
+.ex-island-card{--tail:50%;--r:26px;position:fixed;z-index:20;width:360px;max-width:calc(100vw - 32px);padding:22px;border-radius:26px;cursor:pointer;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(170,210,255,calc(var(--ex-shine) * .16)),rgba(98,160,255,calc(var(--ex-shine) * .05)) 40%,transparent 66%),
+    radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.1),rgba(255,255,255,0) 62%),var(--hv-glass-hi),rgba(10,24,58,.8);
+  box-shadow:inset 0 1px 0 rgba(235,244,255,.24),inset 0 -1px 0 rgba(235,244,255,.05),inset 0 0 24px rgba(120,170,255,.07),0 40px 80px -30px rgba(0,0,0,.9),0 0 50px -24px rgba(98,160,255,.55);
+  transform-origin:var(--tail) calc(100% + 16px);transition:transform .5s var(--hv-spring),--ex-shine .3s ease;animation:ex-card-pop .5s var(--hv-spring) both}
+.ex-island-card[data-side="below"]{transform-origin:var(--tail) -16px}
+.ex-island-card:hover{--ex-shine:1}
+.ex-island-card::after{content:"";position:absolute;inset:auto auto -8px var(--tail);z-index:2;width:15px;height:15px;margin-left:-7.5px;border-radius:0 0 4px 0;
+  background:#0b1838;box-shadow:inset -1px -1px 0 rgba(170,205,255,.42);transform:rotate(45deg)}
+.ex-island-card[data-side="below"]::after{top:-8px;bottom:auto;background:#13254f;transform:rotate(225deg)}
+@keyframes ex-card-pop{from{opacity:0;translate:0 10px;scale:.93}}
+.ex-island-card.ex-swap-in>*{animation:ex-content-in .34s var(--hv-ease) both}
+.ex-island-card.ex-swap-in>*:nth-child(2){animation-delay:.04s}
+.ex-island-card.ex-swap-in>*:nth-child(3){animation-delay:.08s}
+@keyframes ex-content-in{from{opacity:0;transform:translateY(6px)}}
+.ex-card-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.ex-card-art{position:relative;display:flex;align-items:center;justify-content:center;width:100px;height:86px;flex:none;background:radial-gradient(ellipse,rgba(98,160,255,.2),transparent 70%)}
+.ex-card-art>img{width:85px;height:85px;object-fit:contain;animation:float 5s ease-in-out infinite}
+.ex-card-art.earn>img{width:100px;height:100px}
+/* the ballot box and the factory are both drawn 200 by 180 */
+.ex-card-art.vote>img,.ex-card-art.factory>img{width:96px;height:86px}
+.ex-eyebrow{font:600 11px/1.35 var(--hv-body);letter-spacing:.14em;text-transform:uppercase;color:var(--hv-sky)}
+.ex-island-card h2{margin:8px 0 0;font:600 22px/1.1 var(--hv-display);letter-spacing:-.035em;color:#fff}
+.ex-island-card p{margin:0 0 20px;font:400 15px/1.5 var(--hv-body);color:var(--hv-muted)}
+.ex-card-link{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;border-radius:999px;font:600 13.5px/1 var(--hv-body);color:#06122E;
+  background:linear-gradient(180deg,#F6FAFF 0%,#CFE3FF 48%,#9CC4FF 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 8px rgba(40,90,200,.35),0 12px 34px -12px rgba(98,160,255,.85),0 0 0 1px rgba(200,225,255,.55);transition:transform .45s var(--hv-spring),box-shadow .3s ease}
+.ex-island-card:hover .ex-card-link{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 8px rgba(40,90,200,.35),0 18px 44px -12px rgba(98,160,255,1),0 0 0 1px rgba(220,236,255,.8)}
+.ex-card-link span:last-child{display:inline-block;font-size:15px;transition:transform .45s var(--hv-spring)}
+.ex-island-card:hover .ex-card-link span:last-child{transform:translate(3px,-3px)}
+.ex-token-pair{display:flex;align-items:center;gap:0}
+.ex-token-pair img{width:47px;height:47px;box-shadow:0 0 24px rgba(98,160,255,.35);border-radius:50%;animation:float 5s ease-in-out infinite}
+.ex-token-pair img:last-child{animation-delay:-2s;transform:translateX(-4px)}
+.ex-token-pair span{z-index:2;font-size:18px;color:var(--hv-sky);margin:0 -2px}
+/* the Hub card's art: the HANS mark with the three clubs' logos in orbit */
+.ex-card-art.hub{position:relative;overflow:visible}
+.ex-card-art.hub img{width:66px;height:66px;border-radius:18px}
+.ex-card-art.hub>img{width:62px}
+.ex-card-art.hub:after{content:'';position:absolute;inset:0;border:1px solid rgba(160,200,255,.22);border-radius:50%;transform:rotate(-25deg) scaleY(.55)}
+.ex-orbit-project{position:absolute!important;width:25px!important;height:25px!important;background:var(--hv-navy2);border:1px solid rgba(160,200,255,.3);border-radius:9px;display:grid;place-items:center;box-shadow:0 0 14px rgba(98,160,255,.3);animation:ex-project-float 5s ease-in-out infinite}
+.ex-orbit-project img{width:18px!important;height:18px!important;object-fit:contain;border-radius:4px}
+.ex-orbit-project.luma{left:-8px;top:12px}
+.ex-orbit-project.iris{right:-5px;top:1px;animation-delay:-1.5s}
+.ex-orbit-project.superseed{right:2px;bottom:-9px;animation-delay:-3s}
+@keyframes ex-project-float{50%{translate:0 -4px}}
+
+/* ---------- phones: the island chooser becomes a dock (icon over label) ---------- */
+@media(max-width:640px){
+  .ex-marker-label{font-size:10px}
+  .ex-marker-orb{width:34px;height:34px}
+  .ex-marker-orb>svg{width:20px;height:20px}
+  .ex-dock-wrap{bottom:max(16px,env(safe-area-inset-bottom))}
+  .ex-map-caption{margin-bottom:12px;font-size:11px}
+  .ex-dock{--r:24px;gap:2px;width:min(94vw,420px);padding:6px;border-radius:24px}
+  .ex-dock .hv-lens{top:6px;bottom:6px;border-radius:18px}
+  .ex-dock a{flex:1;flex-direction:column;gap:4px;min-height:54px;padding:7px 0;border-radius:18px;font-size:11px;font-weight:600}
+  .ex-hint{margin-top:10px;font-size:11px}
+  .ex-island-card{--r:24px;width:336px;padding:20px;border-radius:24px}
+  .ex-island-card h2{font-size:20px}
+  .ex-island-card p{margin-bottom:16px;font-size:14px}
+  .ex-card-art{height:65px;width:85px}
+  .ex-card-art.earn>img{width:85px;height:85px}
+  .ex-card-art.vote>img,.ex-card-art.factory>img{width:80px;height:72px}
+}
+@media(max-width:360px){.ex-dock a{font-size:10px}}
+@media(min-width:641px) and (max-width:720px){.ex-dock a{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
