@@ -30,6 +30,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
+      .belt-span { clip-path: none; }
+      .incoming, #fresh-check, .roller-light { display: none; }
     }
   </style>
   <defs>
@@ -76,9 +78,9 @@
     </g>
   </g>
   <!-- One 58-unit pitch exchanges identical blocks at the seam. Only the belt span is visible. -->
-  <g clip-path="url(#cargo-window)">
+  <g class="belt-span" clip-path="url(#cargo-window)">
     <g class="cargo">
-      <rect x="-36" y="77" width="40" height="40" rx="10" fill="url(#g-block)"/>
+      <rect class="incoming" x="-36" y="77" width="40" height="40" rx="10" fill="url(#g-block)"/>
       <g id="block-in">
         <rect x="22" y="77" width="40" height="40" rx="10" fill="url(#g-block)"/>
         <path id="fresh-check" d="M31.5 98l7 7 14-15.5" pathLength="1" fill="none" stroke="#071027" stroke-width="6"
