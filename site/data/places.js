@@ -8,6 +8,14 @@ export const places = {
     label: 'Earn',
     orb: '<img src="art/ubai.svg" alt="">',
   },
+  factory: {
+    x: 0.6026,
+    y: 0.1782,
+    label: 'Factory',
+    orb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"'
+      + ' stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M3 20V11l6 3V9l6 3 1-8h3l2 16H3Z"/><path d="M6.5 17h1m4 0h1m4 0h1"/></svg>',
+  },
   swap: {
     x: 0.1761,
     y: 0.4836,
@@ -36,4 +44,4 @@ export const places = {
 };
 
 // The dock's order, left to right. The markers and outlines are drawn in this order too.
-export const order = ['earn', 'swap', 'stake', 'vote', 'hub'];
+export const order = ['earn', 'factory', 'swap', 'stake', 'vote', 'hub'];
