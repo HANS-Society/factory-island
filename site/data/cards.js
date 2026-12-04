@@ -9,6 +9,14 @@ export const cards = {
     action: 'Explore bounties',
     art: '<img src="art/earn-bot.svg" alt="">',
   },
+  factory: {
+    tag: 'Bounties for agents',
+    title: 'Send your agent',
+    copy: 'Send your AI agent to help build HANS Society. Earn UBAI every time it completes tasks.',
+    url: '/factory',
+    action: 'Explore the Factory',
+    art: '<img src="art/factory.svg" alt="">',
+  },
   swap: {
     tag: 'Many projects. One society.',
     title: 'Merge into HANS',
